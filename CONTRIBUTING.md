@@ -81,7 +81,7 @@ your branch ──PR──▶ staging ──maintainer PR──▶ main ──�
 
 ## Development setup
 
-You need Python 3.10 or newer and [uv](https://docs.astral.sh/uv/). No Oura account or token is
+You need Python 3.11 or newer and [uv](https://docs.astral.sh/uv/). No Oura account or token is
 needed to run the test suite.
 
 ```bash
@@ -139,7 +139,7 @@ it, run the tests, and be able to answer review questions about it.
 2. Fill in the [pull request template](.github/PULL_REQUEST_TEMPLATE.md), including the linked
    issue.
 3. Leave "Allow edits by maintainers" checked, so small fixups can be pushed to your branch.
-4. CI runs lint, the lockfile check, and tests on Python 3.10 through 3.14. CI on PRs from
+4. CI runs lint, the lockfile check, and tests on Python 3.11 through 3.14. CI on PRs from
    first-time contributors may wait for maintainer approval before it runs.
 
 ## Review
