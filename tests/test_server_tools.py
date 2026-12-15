@@ -1,5 +1,7 @@
 """End-to-end tests for the analytics MCP tools with a mocked API."""
 
+from datetime import UTC
+
 import httpx
 import pytest
 import respx
@@ -135,10 +137,9 @@ async def test_heart_rate_rejects_bad_datetime(server):
 
 
 def test_parse_datetime_helper(server):
-    from datetime import timezone
 
     parsed = server._parse_datetime("2026-07-10T00:00:00Z")
-    assert parsed.tzinfo is not None and parsed.utcoffset() == timezone.utc.utcoffset(None)
+    assert parsed.tzinfo is not None and parsed.utcoffset() == UTC.utcoffset(None)
     with pytest.raises(ValueError, match="bogus"):
         server._parse_datetime("bogus")
 

@@ -13,7 +13,7 @@ import json
 import logging
 import os
 from collections.abc import Awaitable, Callable
-from datetime import date, datetime, timedelta, timezone
+from datetime import UTC, date, datetime, timedelta
 from typing import Any
 
 from fastmcp import FastMCP
@@ -174,7 +174,7 @@ async def get_heart_rate(start_datetime: str | None = None, end_datetime: str | 
     workout) and timestamp. Uses ISO 8601 datetimes; defaults to the last 24
     hours. Windows can be large; this is raw samples, not a daily summary."""
     try:
-        end_dt = _parse_datetime(end_datetime) if end_datetime else datetime.now(timezone.utc)
+        end_dt = _parse_datetime(end_datetime) if end_datetime else datetime.now(UTC)
         start_dt = _parse_datetime(start_datetime) if start_datetime else end_dt - timedelta(days=1)
     except ValueError as exc:
         return {"error": str(exc), "endpoint": "heartrate"}

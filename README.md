@@ -2,7 +2,7 @@
 
 # oura-mcp-server
 
-[![CI](https://github.com/sumedhkhodke/oura-mcp-server/actions/workflows/ci.yml/badge.svg)](https://github.com/sumedhkhodke/oura-mcp-server/actions/workflows/ci.yml) [![Ask DeepWiki](https://img.shields.io/badge/Ask-DeepWiki-1F6FEB?style=flat)](https://deepwiki.com/sumedhkhodke/oura-mcp-server) [![Python](https://img.shields.io/badge/Python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13%20%7C%203.14-3776AB?style=flat&logo=python&logoColor=white)](https://www.python.org/) [![MCP](https://img.shields.io/badge/MCP-Model_Context_Protocol-000000?style=flat&logo=modelcontextprotocol&logoColor=white)](https://modelcontextprotocol.io) [![FastMCP](https://img.shields.io/badge/FastMCP-4.x-6E56CF?style=flat)](https://gofastmcp.com) [![uv](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/uv/main/assets/badge/v0.json)](https://github.com/astral-sh/uv) [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff) [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue?style=flat&logo=opensourceinitiative&logoColor=white)](LICENSE) [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat)](#contributing) [![GitHub last commit](https://img.shields.io/github/last-commit/sumedhkhodke/oura-mcp-server?style=flat)](https://github.com/sumedhkhodke/oura-mcp-server/commits/main) [![GitHub issues](https://img.shields.io/github/issues/sumedhkhodke/oura-mcp-server?style=flat)](https://github.com/sumedhkhodke/oura-mcp-server/issues) [![Star History](https://img.shields.io/github/stars/sumedhkhodke/oura-mcp-server?label=Stars&logo=github&style=flat)](https://github.com/sumedhkhodke/oura-mcp-server/stargazers)
+[![CI](https://github.com/sumedhkhodke/oura-mcp-server/actions/workflows/ci.yml/badge.svg)](https://github.com/sumedhkhodke/oura-mcp-server/actions/workflows/ci.yml) [![Ask DeepWiki](https://img.shields.io/badge/Ask-DeepWiki-1F6FEB?style=flat)](https://deepwiki.com/sumedhkhodke/oura-mcp-server) [![Python](https://img.shields.io/badge/Python-3.11%20%7C%203.12%20%7C%203.13%20%7C%203.14-3776AB?style=flat&logo=python&logoColor=white)](https://www.python.org/) [![MCP](https://img.shields.io/badge/MCP-Model_Context_Protocol-000000?style=flat&logo=modelcontextprotocol&logoColor=white)](https://modelcontextprotocol.io) [![FastMCP](https://img.shields.io/badge/FastMCP-4.x-6E56CF?style=flat)](https://gofastmcp.com) [![uv](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/uv/main/assets/badge/v0.json)](https://github.com/astral-sh/uv) [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff) [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue?style=flat&logo=opensourceinitiative&logoColor=white)](LICENSE) [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat)](#contributing) [![GitHub last commit](https://img.shields.io/github/last-commit/sumedhkhodke/oura-mcp-server?style=flat)](https://github.com/sumedhkhodke/oura-mcp-server/commits/main) [![GitHub issues](https://img.shields.io/github/issues/sumedhkhodke/oura-mcp-server?style=flat)](https://github.com/sumedhkhodke/oura-mcp-server/issues) [![Star History](https://img.shields.io/github/stars/sumedhkhodke/oura-mcp-server?label=Stars&logo=github&style=flat)](https://github.com/sumedhkhodke/oura-mcp-server/stargazers)
 
 **Your Oura Ring data as read-only MCP tools for Claude: sleep, readiness, HRV, workouts, trends, and correlations.**
 
@@ -16,7 +16,7 @@ endpoints.
 
 ## Quickstart
 
-Requires Python ≥ 3.10, [uv](https://docs.astral.sh/uv/), an Oura OAuth app (see
+Requires Python ≥ 3.11, [uv](https://docs.astral.sh/uv/), an Oura OAuth app (see
 [Authentication](#authentication)), and an active Oura membership.
 
 ```bash
@@ -237,7 +237,7 @@ uv run pytest -q                                           # HTTP mocked with re
 uvx pre-commit install                                     # optional: run the same checks on commit
 ```
 
-CI runs lint plus tests on Python 3.10, 3.11, 3.12, and 3.13. Set `OURA_MCP_LOG_LEVEL=DEBUG` for
+CI runs lint plus tests on Python 3.11 through 3.14. Set `OURA_MCP_LOG_LEVEL=DEBUG` for
 verbose server logs. The `SessionStart` hook in `.claude/settings.json` installs dependencies
 only when `CLAUDE_CODE_REMOTE=true` (Claude Code on the web); it is a no-op locally.
 

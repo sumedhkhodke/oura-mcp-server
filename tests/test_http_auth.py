@@ -4,6 +4,8 @@ import fastmcp
 import httpx
 import pytest
 from fastmcp.server.auth import OAuthProxy
+from mcp.shared.auth import OAuthClientInformationFull
+from pydantic import AnyUrl
 
 from oura_mcp_server import server
 from oura_mcp_server.mcp_auth import (
@@ -56,6 +58,22 @@ def test_builds_oauth_proxy_with_claude_redirects(monkeypatch, tmp_path, oauth_e
     assert isinstance(auth, OAuthProxy)
     assert auth._allowed_client_redirect_uris == ALLOWED_CLIENT_REDIRECT_URIS
     assert auth._token_validator.allowed_users == {"sumedhkhodke"}
+
+
+async def test_registered_oauth_client_survives_proxy_restart(monkeypatch, tmp_path, oauth_env):
+    monkeypatch.setattr(fastmcp.settings, "home", tmp_path)
+    client = OAuthClientInformationFull(
+        client_id="existing-mcp-client",
+        redirect_uris=[AnyUrl("https://claude.ai/api/mcp/auth_callback")],
+        token_endpoint_auth_method="none",
+    )
+    await build_github_oauth(oauth_env).register_client(client)
+
+    restarted = build_github_oauth(oauth_env)
+    restored = await restarted.get_client("existing-mcp-client")
+    assert restored is not None
+    assert restored.client_id == client.client_id
+    assert restored.redirect_uris == client.redirect_uris
 
 
 def test_http_run_attaches_oauth_provider(monkeypatch, tmp_path, oauth_env):
